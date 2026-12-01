@@ -1,5 +1,6 @@
 import os
 from typing import Annotated
+
 from fastapi import FastAPI, HTTPException, Path, Query
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -38,9 +39,7 @@ def get_book_by_name(
 @app.get("/books")
 def get_books(
     author: Annotated[str | None, Query(title="Author des Buchs")] = None,
-    year: Annotated[
-        int | None, Query(title="Erscheinungsjahr des Buchs", gt=0, lt=2026)
-    ] = None,
+    year: Annotated[int | None, Query(title="Erscheinungsjahr des Buchs", gt=0, lt=2026)] = None,
 ):
     """Gibt gefilterte Bücherliste zurück."""
     results = books
